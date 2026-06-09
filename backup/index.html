@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Jogo da Memória</title>
+  <link rel="icon" href="imagens_mg/Priestella.png" type="image/png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#2196f3">
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-image: url("imagens_mg/Priestella2.png");
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      font-family: Arial, sans-serif;
+    }
+    .login-box {
+      background-color: rgba(255,255,255,0.9);
+      padding: 30px;
+      border-radius: 10px;
+      text-align: center;
+    }
+    input { padding: 10px; font-size: 16px; margin-bottom: 15px; width: 80%; }
+    button { padding: 10px 20px; font-size: 16px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <h2>Bem-vindo!</h2>
+    <input type="text" id="username" placeholder="Digite seu nome" />
+    <br>
+    <button onclick="entrar()">Aceitar</button>
+  </div>
+
+  
+
+  <script>
+    function entrar() {
+      const name = document.getElementById('username').value.trim();
+      if(!name) {
+        alert("Digite um nome antes de continuar!");
+      } else if(name.length < 3) {
+        alert("O nome deve ter no mínimo 3 letras!");
+      } else {
+        localStorage.setItem('playerName', name);
+        window.location.href = 'jogo.html';
+      }
+    }
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./service-worker.js')
+        .then(() => console.log('Service Worker registrado com sucesso!'))
+        .catch(err => console.error('Falha ao registrar o Service Worker:', err));
+    }
+  </script>
+</body>
+</html>
